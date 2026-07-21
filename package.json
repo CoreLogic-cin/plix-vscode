@@ -1,0 +1,102 @@
+{
+  "name": "plix-language-support",
+  "displayName": "Plix Language Support",
+  "description": "Official language support for the Plix programming language.",
+  "version": "0.1.0",
+  "publisher": "plixlang",
+  "engines": {
+    "vscode": "^1.125.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "main": "./out/extension.js",
+  "keywords": [
+    "plix",
+    "px",
+    "programming language",
+    "rust"
+  ],
+  "icon": "images/icon.png",
+  "contributes": {
+    "languages": [
+      {
+        "id": "plix",
+        "aliases": [
+          "Plix",
+          "plix"
+        ],
+        "extensions": [
+          ".px"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "plix.run",
+        "title": "Plix: Run File"
+      },
+      {
+        "command": "plix.build",
+        "title": "Plix: Build File"
+      },
+      {
+        "command": "plix.check",
+        "title": "Plix: Check File"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "plix",
+        "path": "./snippets/plix.code-snippets"
+      }
+    ],
+    
+    "grammars": [
+      {
+        "language": "plix",
+        "scopeName": "source.plix",
+        "path": "./syntaxes/plix.tmLanguage.json"
+      }
+    ],
+    "configurationDefaults": {
+
+    "[plix]": {
+
+        "editor.tabSize": 4,
+
+        "editor.insertSpaces": true,
+
+        "editor.wordBasedSuggestions": "currentDocument",
+
+        "editor.formatOnType": true,
+
+        "editor.autoClosingBrackets": "languageDefined",
+
+        "editor.autoClosingQuotes": "languageDefined"
+
+    }
+
+},
+    "iconThemes": [
+      {
+        "id": "plix-icons",
+        "label": "Plix Icons",
+        "path": "./icons/fileicons.json"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.125.0",
+    "typescript": "^5.9.2",
+    "vscode": "^1.1.37"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^10.1.0"
+  }
+}

@@ -1,0 +1,141 @@
+{
+    "Function": {
+        "prefix": "func",
+        "body": [
+            "func ${1:name}(${2}) -> ${3:void} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Create a function"
+    },
+
+    "Struct": {
+        "prefix": "struct",
+        "body": [
+            "struct ${1:Name} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Create a struct"
+    },
+
+    "Trait": {
+        "prefix": "trait",
+        "body": [
+            "trait ${1:Name} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Create a trait"
+    },
+
+    "Say": {
+        "prefix": "say",
+        "body": [
+            "say (${1:Type})"
+        ],
+        "description": "Type A Sentence"
+    },
+
+    "Impl": {
+        "prefix": "impl",
+        "body": [
+            "impl ${1:Type} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Create an impl block"
+    },
+
+    "Main": {
+        "prefix": "main",
+        "body": [
+            "func main() {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Main function"
+    },
+
+    "If": {
+        "prefix": "if",
+        "body": [
+            "if (${1}) {",
+            "\t$0",
+            "}"
+        ]
+    },
+
+    "Else": {
+        "prefix": "else",
+        "body": [
+            "else {",
+            "\t$0",
+            "}"
+        ]
+    },
+
+    "For": {
+        "prefix": "for",
+        "body": [
+            "for (${1:item} in ${2:items}) {",
+            "\t$0",
+            "}"
+        ]
+    },
+
+    "While": {
+        "prefix": "while",
+        "body": [
+            "while (${1}) {",
+            "\t$0",
+            "}"
+        ]
+    },
+
+    "Match": {
+        "prefix": "match",
+        "body": [
+            "match ${1:value} {",
+            "\t${2} => {",
+            "\t\t$0",
+            "\t}",
+            "}"
+        ]
+    },
+
+    "Import": {
+        "prefix": "import",
+        "body": [
+            "import \"${1:module}\";"
+        ]
+    },
+
+    "Python Import": {
+        "prefix": "py",
+        "body": [
+            "import py \"${1:numpy}\" as ${2:np};"
+        ]
+    },
+
+    "Own": {
+        "prefix": "own",
+        "body": [
+            "own ${1:name} = ${2:value};"
+        ]
+    },
+
+    "Auto": {
+        "prefix": "auto",
+        "body": [
+            "auto ${1:name} = ${2:value};"
+        ]
+    },
+
+    "Const": {
+        "prefix": "const",
+        "body": [
+            "const ${1:NAME} = ${2:value};"
+        ]
+    }
+}

@@ -1,0 +1,11 @@
+{
+  "iconDefinitions": {
+    "_px": {
+      "iconPath": "/plix.svg"
+    }
+  },
+
+  "fileExtensions": {
+    "px": "_px"
+  }
+}
