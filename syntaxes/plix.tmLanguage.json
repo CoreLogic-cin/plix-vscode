@@ -1,436 +1,757 @@
 {
   "name": "Plix",
+
   "scopeName": "source.plix",
 
   "patterns": [
-  { "include": "#comments" },
-  { "include": "#rawStrings" },
-  { "include": "#strings" },
-  { "include": "#numbers" },
-  { "include": "#keywords" },
-  { "include": "#types" },
-  { "include": "#structs" },
-  { "include": "#traits" },
-  { "include": "#impls" },
-  { "include": "#functions" },
-  { "include": "#builtins" },
-  { "include": "#constants" },
-  { "include": "#operators" },
-  { "include": "#fields" },
-  { "include": "#variables" },
-  { "include": "#functionDefinitions" },
-  { "include": "#structDefinitions" },
-  { "include": "#traitDefinitions" },
-  { "include": "#enumDefinitions" },
-  { "include": "#methods" },
-  { "include": "#attributes" },
-  { "include": "#modules" },
-  { "include": "#typeAnnotations" },
-  { "include": "#userTypes" },
-  { "include": "#functionCalls" }
-],
+    { "include": "#comments" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#structs" },
+    { "include": "#traits" },
+    { "include": "#impls" },
+    { "include": "#enums" },
+    { "include": "#modules" },
+    { "include": "#generics" },
+    { "include": "#typeAnnotations" },
+    { "include": "#functions" },
+    { "include": "#variables" },
+    { "include": "#patternsAdvanced" },
+    { "include": "#advanced" },
+    { "include": "#attributes" },
+    { "include": "#genericTypes" },
+    { "include": "#paths" },
+    { "include": "#lifetimes" },
+    { "include": "#functionsAdvanced" },
+    { "include": "#structAdvanced" },
+    { "include": "#implAdvanced" },
+    { "include": "#constants" },
+    { "include": "#numbers" },
+    { "include": "#strings" },
+    { "include": "#operators" }
+  ],
 
   "repository": {
 
     "comments": {
+
       "patterns": [
+
         {
           "name": "comment.line.double-slash.plix",
           "match": "//.*$"
         },
+
         {
           "name": "comment.block.plix",
           "begin": "/\\*",
           "end": "\\*/"
         },
-        {
-    "name": "keyword.control.region.plix",
-    "match": "\\b(region|endregion)\\b"
-},
-        {
-    	"name":"keyword.other.todo.plix",
-      "match": "\\b(TODO|FIXME|NOTE|BUG|HACK|WARNING|OPTIMIZE|PERF|SECURITY|IMPORTANT)\\b"
-	}
-	]
-	
-},
 
-"modules": {
-    "patterns": [
         {
-            "name": "entity.name.namespace.plix",
-            "match": "(?<=import\\s+\")[^\"]+"
+          "name": "keyword.other.todo.plix",
+          "match": "\\b(TODO|FIXME|NOTE|BUG|WARNING|HACK)\\b"
         }
-    ]
-},
-"properties": {
-  "patterns": [
-    {
-      "name": "variable.other.property.plix",
-      "match": "(?<=\\.)[a-z_][A-Za-z0-9_]*\\b"
-    }
-  ]
-},
-"constructors": {
-  "patterns": [
-    {
-      "name": "entity.name.type.constructor.plix",
-      "match": "\\b[A-Z][A-Za-z0-9_]*(?=\\s*\\{)"
-    }
-  ]
-},
-"macros": {
-  "patterns": [
-    {
-      "name": "entity.name.function.macro.plix",
-      "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=!)"
-    }
-  ]
-},
-"booleans": {
-  "patterns": [
-    {
-      "name": "constant.language.boolean.plix",
-      "match": "\\b(true|false)\\b"
-    }
-  ]
-},
-"null": {
-  "patterns": [
-    {
-      "name": "constant.language.null.plix",
-      "match": "\\b(null|None)\\b"
-    }
-  ]
-},
-"python": {
-  "patterns": [
-    {
-      "name": "support.type.python.plix",
-      "match": "(?<=\\bimport\\s)py\\b"
-    }
-  ]
-},
-"genericTypes": {
-  "patterns": [
-    {
-      "name": "entity.name.type.plix",
-      "match": "(?<=<)[A-Za-z_][A-Za-z0-9_]*(?=>)"
-    }
-  ]
-},
-"namespaces": {
-  "patterns": [
-    {
-      "name": "entity.name.namespace.plix",
-      "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\.)"
-    }
-  ]
-},
-"enumVariants": {
-  "patterns": [
-    {
-      "name": "constant.other.enum.plix",
-      "match": "(?<=\\.)[A-Z][A-Za-z0-9_]*"
-    }
-  ]
-},
-"borrow": {
-  "patterns": [
-    {
-      "name": "keyword.operator.borrow.plix",
-      "match": "&mut|&"
-    }
-  ]
-},
-"lifetimes": {
-  "patterns": [
-    {
-      "name": "entity.name.lifetime.plix",
-      "match": "'[A-Za-z_][A-Za-z0-9_]*"
-    }
-  ]
-},
-"userTypes": {
-  "patterns": [
-    {
-      "name": "entity.name.type.plix",
-      "match": "\\b[A-Z][A-Za-z0-9_]*\\b"
-    }
-  ]
-},
-"typeAnnotations": {
-  "patterns": [
-    {
-      "name": "storage.type.plix",
-      "match": "(?<=:\\s)\\b[A-ZA-Za-z_][A-Za-z0-9_]*\\b"
+
+      ]
+
     },
-    {
-      "name": "storage.type.plix",
-      "match": "(?<=->\\s)\\b[A-ZA-Za-z_][A-Za-z0-9_]*\\b"
-    }
-  ]
-},
-"docComments": {
-  "patterns": [
-    {
-      "name": "comment.block.documentation.plix",
-      "match": "///.*$"
-    }
-  ]
-},
-"functionDefinitions": {
-  "patterns": [
-    {
-      "name": "entity.name.function.plix",
-      "match": "(?<=\\bfunc\\s)[A-Za-z_][A-Za-z0-9_]*"
-    }
-  ]
-},
-"structDefinitions": {
-  "patterns": [
-    {
-      "name": "entity.name.type.class.plix",
-      "match": "(?<=\\bstruct\\s)[A-Za-z_][A-Za-z0-9_]*"
-    }
-  ]
-},
-"traitDefinitions": {
-  "patterns": [
-    {
-      "name": "entity.name.type.interface.plix",
-      "match": "(?<=\\btrait\\s)[A-Za-z_][A-Za-z0-9_]*"
-    }
-  ]
-},
-"enumDefinitions": {
-  "patterns": [
-    {
-      "name": "entity.name.type.enum.plix",
-      "match": "(?<=\\benum\\s)[A-Za-z_][A-Za-z0-9_]*"
-    }
-  ]
-},
-"methods": {
-  "patterns": [
-    {
-      "name": "support.function.method.plix",
-      "match": "(?<=\\.)[A-Za-z_][A-Za-z0-9_]*(?=\\()"
-    }
-  ]
-},
-"functionCalls": {
-  "patterns": [
-    {
-      "name": "support.function.plix",
-      "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\()"
-    }
-  ]
-},
-"rawStrings": {
-  "patterns": [
-    {
-      "name": "string.quoted.double.raw.plix",
-      "begin": "r\"",
-      "end": "\""
-    }
-  ]
-},
-"attributes": {
-    "patterns": [
-        {
-            "name": "variable.parameter.plix",
-            "match": "(?<=\\.)[A-Za-z_][A-Za-z0-9_]*"
-        },
-        {
-            "name": "variable.other.member.plix",
-            "match": "\\b(self)\\b"
-        }
-    ]
-},
 
-"variables": {
-  	"patterns": [
-    	{
-      	"name": "variable.other.readwrite.plix",
-      	"match": "\\b[a-z_][A-Za-z0-9_]*\\b"
-    	},
-    	{
-      	"name": "variable.language.self.plix",
-      	"match": "\\b(self|Self)\\b"
-    	}
-	]
-      
-},
-"fields": {
-  "patterns": [
-    {
-      "name": "variable.other.member.plix",
-      "match": "(?<=\\.)[A-Za-z_][A-Za-z0-9_]*"
-    }
-  ]
-},
-	
-    "functions": {
+    "keywords": {
+
       "patterns": [
+
+        {
+          "name": "keyword.control.plix",
+          "match": "\\b(if|else|return|match)\\b"
+        },
+
+        {
+          "name": "keyword.control.loop.plix",
+          "match": "\\b(for|while|break|continue|in)\\b"
+        },
+
+        {
+          "name": "keyword.control.import.plix",
+          "match": "\\b(import|as|py)\\b"
+        },
+
+        {
+          "name": "storage.type.function.plix",
+          "match": "\\b(func)\\b"
+        },
+
+        {
+          "name": "storage.type.data.plix",
+          "match": "\\b(struct|trait|impl|enum)\\b"
+        },
+
+        {
+          "name": "storage.modifier.plix",
+          "match": "\\b(auto|const|own|mut)\\b"
+        }
+
+      ]
+
+    },
+
+    "types": {
+
+      "patterns": [
+
+        {
+          "name": "storage.type.builtin.plix",
+          "match": "\\b(int|float|bool|str|array|map|func|any|Result|Option)\\b"
+        }
+
+      ]
+
+    },
+
+    "constants": {
+
+      "patterns": [
+
+        {
+          "name": "constant.language.boolean.plix",
+          "match": "\\b(true|false)\\b"
+        },
+
+        {
+          "name": "constant.language.null.plix",
+          "match": "\\b(null|None)\\b"
+        },
+
+        {
+          "name": "constant.language.self.plix",
+          "match": "\\b(self|Self)\\b"
+        },
+
+        {
+          "name": "constant.other.math.plix",
+          "match": "\\b(PI|E|TAU|INF|NAN)\\b"
+        }
+
+      ]
+
+    },
+
+    "numbers": {
+
+      "patterns": [
+
+        {
+          "name": "constant.numeric.hex.plix",
+          "match": "\\b0[xX][0-9a-fA-F_]+\\b"
+        },
+
+        {
+          "name": "constant.numeric.binary.plix",
+          "match": "\\b0[bB][01_]+\\b"
+        },
+
+        {
+          "name": "constant.numeric.octal.plix",
+          "match": "\\b0[oO][0-7_]+\\b"
+        },
+
+        {
+          "name": "constant.numeric.float.plix",
+          "match": "\\b\\d[\\d_]*\\.\\d[\\d_]*(?:[eE][+-]?\\d+)?\\b"
+        },
+
+        {
+          "name": "constant.numeric.integer.plix",
+          "match": "\\b\\d[\\d_]*\\b"
+        }
+
+      ]
+
+    },
+        "strings": {
+      "patterns": [
+
+        {
+          "name": "string.quoted.double.plix",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+
+            {
+              "name": "constant.character.escape.plix",
+              "match": "\\\\(n|t|r|0|\"|'|\\\\|\\$|x[0-9A-Fa-f]{2})"
+            },
+
+            {
+              "name": "meta.interpolation.plix",
+              "begin": "\\$\\{",
+              "end": "\\}",
+              "patterns": [
+                {
+                  "include": "#numbers"
+                },
+                {
+                  "include": "#constants"
+                },
+                {
+                  "include": "#functions"
+                },
+                {
+                  "include": "#variables"
+                }
+              ]
+            }
+
+          ]
+        },
+
+        {
+          "name": "string.quoted.raw.plix",
+          "begin": "r\"",
+          "end": "\""
+        }
+
+      ]
+    },
+
+    "operators": {
+
+      "patterns": [
+
+        {
+          "name": "keyword.operator.assignment.plix",
+          "match": "\\+=|-=|\\*=|/=|%=|="
+        },
+
+        {
+          "name": "keyword.operator.comparison.plix",
+          "match": "==|!=|<=|>=|<|>"
+        },
+
+        {
+          "name": "keyword.operator.logical.plix",
+          "match": "&&|\\|\\||!"
+        },
+
+        {
+          "name": "keyword.operator.bitwise.plix",
+          "match": "<<|>>|&|\\||\\^|~"
+        },
+
+        {
+          "name": "keyword.operator.arithmetic.plix",
+          "match": "\\+|-|\\*|/|%"
+        },
+
+        {
+          "name": "keyword.operator.other.plix",
+          "match": "\\.\\.|\\.|->|=>|\\?|:"
+        }
+
+      ]
+
+    },
+
+    "functions": {
+
+      "patterns": [
+
         {
           "name": "entity.name.function.definition.plix",
           "match": "(?<=\\bfunc\\s)[A-Za-z_][A-Za-z0-9_]*"
         },
-        {
-          "name": "support.function.builtin.plix",
-          "match": "\\b(say|print|println|clock|round|range|filter|map|reduce|len|panic|assert|type|idiv)\\b"
-        },
+
         {
           "name": "entity.name.function.call.plix",
           "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\()"
-        }
-      ]
-    },
-
-    "builtins": {
-      "patterns": [
-        {
-          "name": "constant.language.plix",
-          "match": "\\b(true|false|null|self|Self)\\b"
-        }
-      ]
-    },
-
-    "constants": {
-      "patterns": [
-        {
-          "name": "constant.other.plix",
-          "match": "\\b[A-Z][A-Z0-9_]*\\b"
-        }
-      ]
-    },
-
-    "numbers": {
-  "patterns": [
-    {
-      "name": "constant.numeric.hex.plix",
-      "match": "\\b0[xX][0-9a-fA-F_]+\\b"
-    },
-    {
-      "name": "constant.numeric.binary.plix",
-      "match": "\\b0[bB][01_]+\\b"
-    },
-    {
-      "name": "constant.numeric.octal.plix",
-      "match": "\\b0[oO][0-7_]+\\b"
-    },
-    {
-      "name": "constant.numeric.float.plix",
-      "match": "\\b\\d[\\d_]*\\.\\d[\\d_]*(?:[eE][+-]?\\d+)?\\b"
-    },
-    {
-      "name": "constant.numeric.integer.plix",
-      "match": "\\b\\d[\\d_]*(?:[eE][+-]?\\d+)?\\b"
-    }
-  ]
-},
-
-    "operators": {
-  "patterns": [
-    {
-      "name": "keyword.operator.plix",
-      "match": "\\.\\.|=>|->|==|!=|<=|>=|<<|>>|&&|\\|\\||\\+=|-=|\\*=|/=|%=|=|\\+|-|\\*|/|%|<|>|!|&|\\||\\^|~|\\?"
-    }
-  ]
-},
-
-    "strings": {
-      "name": "string.quoted.double.plix",
-      "begin": "\"",
-      "end": "\"",
-      "patterns": [
-        {
-          "name": "constant.character.escape.plix",
-          "match": "\\\\."
         },
-        {
-          "name": "meta.interpolation.plix",
-          "begin": "\\$\\{",
-          "end": "\\}",
-          "patterns": [
-            {
-              "include": "#numbers"
-            },
-            {
-              "include": "#functions"
-            }
-          ]
-        }
-      ]
-    },
-
-    "keywords": {
-  "patterns": [
-
-    {
-      "name": "keyword.control.plix",
-      "match": "\\b(if|else|for|while|match|in|break|continue|return)\\b"
-    },
-
-    {
-      "name": "keyword.control.import.plix",
-      "match": "\\b(import|as|py)\\b"
-    },
-
-    {
-      "name": "storage.type.plix",
-      "match": "\\b(struct|trait|impl|enum|func)\\b"
-    },
-
-    {
-      "name": "storage.modifier.plix",
-      "match": "\\b(auto|const|own|mut)\\b"
-    },
-
-    {
-      "name": "constant.language.plix",
-      "match": "\\b(true|false|null|None)\\b"
-    }
-
-  ]
-},
-
-    "types": {
-      "patterns": [
 
         {
-          "name": "storage.type.plix",
-          "match": "\\b(int|float|bool|str|char|void|any)\\b"
+          "name": "support.function.builtin.plix",
+          "match": "\\b(say|print|input|str|repr|int|float|bool|type_of|abs|floor|ceil|round|sqrt|pow|exp|log|sin|cos|tan|atan2|min|max|clamp|sign|idiv|rand|rand_int|len|upper|lower|trim|split|join|replace|contains|starts_with|ends_with|find|chars|substr|char|byte|parse_int|parse_float|push|pop|insert|remove_at|index_of|reverse|sort|sort_by|map|filter|each|reduce|range|keys|values|entries|has|get|set|delete|time_ms|clock|sleep_ms|assert|assert_eq|assert_ne|panic|exit)\\b"
         }
 
       ]
+
     },
 
-    "structs": {
+    "variables": {
+
       "patterns": [
+
+        {
+          "name": "variable.language.self.plix",
+          "match": "\\b(self|Self)\\b"
+        },
+
+        {
+          "name": "variable.other.readwrite.plix",
+          "match": "\\b[a-z_][A-Za-z0-9_]*\\b"
+        }
+
+      ]
+
+    },
+        "structs": {
+      "patterns": [
+
         {
           "name": "entity.name.type.struct.plix",
-          "match": "(?<=\\bstruct\\s)[A-Za-z_][A-Za-z0-9_]*"
+          "match": "(?<=\\bstruct\\s)[A-Z][A-Za-z0-9_]*"
+        },
+
+        {
+          "name": "meta.struct.instantiation.plix",
+          "match": "\\b[A-Z][A-Za-z0-9_]*(?=\\s*\\{)"
         }
+
       ]
     },
 
     "traits": {
       "patterns": [
+
         {
           "name": "entity.name.type.trait.plix",
-          "match": "(?<=\\btrait\\s)[A-Za-z_][A-Za-z0-9_]*"
+          "match": "(?<=\\btrait\\s)[A-Z][A-Za-z0-9_]*"
         }
+
       ]
     },
 
     "impls": {
       "patterns": [
+
         {
           "name": "entity.name.type.impl.plix",
-          "match": "(?<=\\bimpl\\s)[A-Za-z_][A-Za-z0-9_]*"
+          "match": "(?<=\\bimpl\\s)[A-Z][A-Za-z0-9_]*"
+        },
+
+        {
+          "name": "keyword.other.for.plix",
+          "match": "\\bfor\\b"
         }
+
       ]
-  	}
-}}
+    },
+
+    "enums": {
+      "patterns": [
+
+        {
+          "name": "entity.name.type.enum.plix",
+          "match": "(?<=\\benum\\s)[A-Z][A-Za-z0-9_]*"
+        },
+
+        {
+          "name": "constant.other.enum-member.plix",
+          "match": "\\b[A-Z][A-Za-z0-9_]*(?=\\s*(,|\\}|\\())"
+        }
+
+      ]
+    },
+
+    "modules": {
+      "patterns": [
+
+        {
+          "name": "entity.name.namespace.plix",
+          "match": "\\b(fs|sys|net|py|ai|forge)(?=\\.)"
+        },
+
+        {
+          "name": "support.function.module.plix",
+          "match": "(?<=\\.)[A-Za-z_][A-Za-z0-9_]*"
+        }
+
+      ]
+    },
+
+    "generics": {
+      "patterns": [
+
+        {
+          "name": "storage.type.generic.plix",
+          "match": "<\\s*[A-Z][A-Za-z0-9_]*(\\s*,\\s*[A-Z][A-Za-z0-9_]*)*\\s*>"
+        }
+
+      ]
+    },
+
+    "typeAnnotations": {
+      "patterns": [
+
+        {
+          "name": "storage.type.annotation.plix",
+          "match": "(?<=:)\\s*(int|float|bool|str|array|map|func|any|Result|Option|[A-Z][A-Za-z0-9_]*)"
+        },
+
+        {
+          "name": "storage.type.return.plix",
+          "match": "(?<=->)\\s*(int|float|bool|str|array|map|func|any|Result|Option|[A-Z][A-Za-z0-9_]*)"
+        }
+
+      ]
+    },
+"patternsAdvanced": {
+
+  "patterns": [
+
+    {
+      "name": "variable.parameter.plix",
+      "match": "(?<=\\(|,)\\s*[A-Za-z_][A-Za-z0-9_]*(?=\\s*(:|,|\\)))"
+    },
+
+    {
+      "name": "variable.other.field.plix",
+      "match": "(?<=\\.)[A-Za-z_][A-Za-z0-9_]*"
+    },
+
+    {
+      "name": "variable.object.property.plix",
+      "match": "(?<=[{,])\\s*[A-Za-z_][A-Za-z0-9_]*(?=\\s*:)"
+    },
+
+    {
+      "name": "entity.name.label.match.plix",
+      "match": "^[ \\t]*[A-Za-z_][A-Za-z0-9_]*(?=\\s*=>)"
+    },
+
+    {
+      "name": "constant.language.wildcard.plix",
+      "match": "\\b_\\b"
+    },
+
+    {
+      "name": "keyword.operator.arrow.plix",
+      "match": "=>|->"
+    },
+
+    {
+      "name": "punctuation.separator.comma.plix",
+      "match": ","
+    },
+
+    {
+      "name": "punctuation.terminator.statement.plix",
+      "match": ";"
+    },
+
+    {
+      "name": "punctuation.section.braces.begin.plix",
+      "match": "\\{"
+    },
+
+    {
+      "name": "punctuation.section.braces.end.plix",
+      "match": "\\}"
+    },
+
+    {
+      "name": "punctuation.section.parens.begin.plix",
+      "match": "\\("
+    },
+
+    {
+      "name": "punctuation.section.parens.end.plix",
+      "match": "\\)"
+    },
+
+    {
+      "name": "punctuation.section.brackets.begin.plix",
+      "match": "\\["
+    },
+
+    {
+      "name": "punctuation.section.brackets.end.plix",
+      "match": "\\]"
+    }
+
+  ]
+
+},
+"advanced": {
+
+  "patterns": [
+
+    {
+      "name": "support.class.std.plix",
+      "match": "\\b(Result|Option|Vec|Map|Set|Error|String|Path|File|Socket|Thread|Mutex|Arc|Box)\\b"
+    },
+
+    {
+      "name": "entity.name.namespace.plix",
+      "match": "\\b([a-z_][A-Za-z0-9_]*)::(?=[A-Za-z_])"
+    },
+
+    {
+      "name": "entity.name.namespace.separator.plix",
+      "match": "::"
+    },
+
+    {
+      "name": "storage.modifier.visibility.plix",
+      "match": "\\b(pub|priv|export)\\b"
+    },
+
+    {
+      "name": "storage.modifier.async.plix",
+      "match": "\\b(async|await|yield)\\b"
+    },
+
+    {
+      "name": "keyword.control.exception.plix",
+      "match": "\\b(try|catch|throw|defer)\\b"
+    },
+
+    {
+      "name": "storage.modifier.unsafe.plix",
+      "match": "\\b(unsafe)\\b"
+    },
+
+    {
+      "name": "constant.language.magic.plix",
+      "match": "\\b(__FILE__|__LINE__|__FUNC__)\\b"
+    },
+
+    {
+      "name": "entity.name.attribute.plix",
+      "begin": "#\\[",
+      "end": "\\]"
+    },
+
+    {
+      "name": "entity.name.macro.plix",
+      "match": "\\b[A-Za-z_][A-Za-z0-9_]*!"
+    },
+
+    {
+      "name": "keyword.operator.scope.plix",
+      "match": "::"
+    },
+
+    {
+      "name": "keyword.operator.null.plix",
+      "match": "\\?\\?"
+    },
+
+    {
+      "name": "keyword.operator.optional.plix",
+      "match": "\\?"
+    }
+
+  ]
+
+},
+"attributes": {
+
+  "patterns": [
+
+    {
+      "name": "meta.attribute.plix",
+
+      "begin": "#\\[",
+
+      "end": "\\]",
+
+      "patterns": [
+
+        {
+          "name": "entity.other.attribute-name.plix",
+
+          "match": "[A-Za-z_][A-Za-z0-9_]*"
+        },
+
+        {
+          "include": "#strings"
+        },
+
+        {
+          "include": "#numbers"
+        }
+
+      ]
+
+    }
+
+  ]
+
+},
+"genericTypes": {
+
+  "patterns": [
+
+    {
+      "name": "meta.generic.plix",
+
+      "begin": "<",
+
+      "end": ">",
+
+      "patterns": [
+
+        {
+          "include": "#types"
+        },
+
+        {
+          "include": "#constants"
+        },
+
+        {
+          "match": ",",
+
+          "name": "punctuation.separator.plix"
+        }
+
+      ]
+
+    }
+
+  ]
+
+},
+"paths": {
+
+  "patterns": [
+
+    {
+
+      "name": "meta.path.plix",
+
+      "match": "\\b([a-z_][A-Za-z0-9_]*::)+[A-Za-z_][A-Za-z0-9_]*\\b"
+
+    }
+
+  ]
+
+},
+"lifetimes": {
+
+  "patterns": [
+
+    {
+
+      "name": "storage.modifier.lifetime.plix",
+
+      "match": "'[A-Za-z_][A-Za-z0-9_]*"
+
+    }
+
+  ]
+
+},
+"functionsAdvanced": {
+
+  "patterns": [
+
+    {
+      "name": "meta.function.plix",
+
+      "begin": "\\bfunc\\b",
+
+      "end": "(?<=\\})",
+
+      "patterns": [
+
+        {
+          "include": "#keywords"
+        },
+
+        {
+          "include": "#variables"
+        },
+
+        {
+          "include": "#functions"
+        },
+
+        {
+          "include": "#strings"
+        },
+
+        {
+          "include": "#numbers"
+        },
+
+        {
+          "include": "#operators"
+        }
+
+      ]
+
+    }
+
+  ]
+
+},
+
+"structAdvanced": {
+
+  "patterns": [
+
+    {
+
+      "name": "meta.struct.plix",
+
+      "begin": "\\bstruct\\b",
+
+      "end": "(?<=\\})",
+
+      "patterns": [
+
+        {
+          "include": "#variables"
+        },
+
+        {
+          "include": "#types"
+        },
+
+        {
+          "include": "#strings"
+        },
+
+        {
+          "include": "#numbers"
+        }
+
+      ]
+
+    }
+
+  ]
+
+},
+
+"implAdvanced": {
+
+  "patterns": [
+
+    {
+
+      "name": "meta.impl.plix",
+
+      "begin": "\\bimpl\\b",
+
+      "end": "(?<=\\})",
+
+      "patterns": [
+
+        {
+          "include": "#functions"
+        },
+
+        {
+          "include": "#variables"
+        }
+
+      ]
+
+    }
+
+  ]
+
+    }
+  }
+}
