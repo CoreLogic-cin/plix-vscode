@@ -63,3 +63,6 @@ The extension recognizes:
 Example:
 
 ```plix
+func main(){
+    say("Hello Plix");
+}
