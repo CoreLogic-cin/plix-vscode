@@ -1,11 +1,11 @@
 {
-  "name": "plix-language-support",
-  "displayName": "Plix Language Support",
+  "name": "plix",
+  "displayName": "Plix",
   "description": "Official language support for the Plix programming language.",
   "version": "0.1.0",
-  "publisher": "plixlang",
+  "publisher": "orhanalizadeh",
   "engines": {
-    "vscode": "^1.125.0"
+    "vscode": "^1.90.0"
   },
   "categories": [
     "Programming Languages"
@@ -56,7 +56,6 @@
         "path": "./snippets/plix.code-snippets"
       }
     ],
-    
     "grammars": [
       {
         "language": "plix",
@@ -65,24 +64,15 @@
       }
     ],
     "configurationDefaults": {
-
-    "[plix]": {
-
+      "[plix]": {
         "editor.tabSize": 4,
-
         "editor.insertSpaces": true,
-
         "editor.wordBasedSuggestions": "currentDocument",
-
         "editor.formatOnType": true,
-
         "editor.autoClosingBrackets": "languageDefined",
-
         "editor.autoClosingQuotes": "languageDefined"
-
-    }
-
-},
+      }
+    },
     "iconThemes": [
       {
         "id": "plix-icons",
@@ -92,7 +82,6 @@
     ]
   },
   "devDependencies": {
-    "@types/vscode": "^1.125.0",
     "typescript": "^5.9.2",
     "vscode": "^1.1.37"
   },
