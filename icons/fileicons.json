@@ -2,10 +2,16 @@
   "iconDefinitions": {
     "_px": {
       "iconPath": "/plix.svg"
+    },
+    "_java": {
+      "iconPath": "/java.svg"
     }
   },
 
   "fileExtensions": {
-    "px": "_px"
+    "px": "_px",
+    "java": "_java"
   }
+  
+  
 }

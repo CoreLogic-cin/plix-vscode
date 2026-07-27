@@ -2,7 +2,7 @@
   "name": "plix",
   "displayName": "Plix",
   "description": "Official language support for the Plix programming language.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "orhanalizadeh",
   "engines": {
     "vscode": "^1.90.0"
