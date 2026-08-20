@@ -1,4 +1,6 @@
 import * as vscode from "vscode";
+import * as path from "path";
+import { LanguageClient, LanguageClientOptions, ServerOptions, TransportKind } from "vscode-languageclient/node";
 const stdlib = {
     fs: [
         "read",
@@ -75,9 +77,48 @@ const stdlib = {
 
 export function activate(context: vscode.ExtensionContext) {
 
+    const serverModule = path.join(
+        context.extensionPath,
+        "out",
+        "server.js"
+    );
+
+    const serverOptions: ServerOptions = {
+        run: {
+            module: serverModule,
+            transport: TransportKind.stdio
+        },
+        debug: {
+            module: serverModule,
+            transport: TransportKind.stdio
+        }
+    };
+
+    const clientOptions: LanguageClientOptions = {
+        documentSelector: [
+            {
+                scheme: "file",
+                language: "plix"
+            }
+        ]
+    };
+
+    const client = new LanguageClient(
+        "plixLanguageServer",
+        "Plix Language Server",
+        serverOptions,
+        clientOptions
+    );
+
+    context.subscriptions.push(client);
+
+    client.start();
+
     const provider = vscode.languages.registerCompletionItemProvider(
         "plix",
+        
         {
+            
             provideCompletionItems(document, position) {
                 const text = document.getText();
                 const line = document.lineAt(position).text.substring(0, position.character);
